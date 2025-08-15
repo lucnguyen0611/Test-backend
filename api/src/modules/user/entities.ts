@@ -10,6 +10,9 @@ export class UserEntity extends BaseEntity {
   name: string;
 
   @Column()
+  phone: number;
+
+  @Column()
   password: string;
 
   @Column()

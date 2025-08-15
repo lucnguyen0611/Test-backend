@@ -1,5 +1,7 @@
 import {
-    UserReqI
+    UserReqI,
+    RestaurantReqI,
+    MenuItemReqI
 } from '@/shares';
 
 export interface BaseServiceI<RequestI, ResponseI> {
@@ -11,3 +13,6 @@ export interface BaseServiceI<RequestI, ResponseI> {
 }
 
 export interface UserServiceI extends BaseServiceI<UserReqI, any> {}
+export interface RestaurantServiceI extends BaseServiceI<RestaurantReqI, any> {}
+export interface MenuItemServiceI extends BaseServiceI<MenuItemReqI, any> {}
+

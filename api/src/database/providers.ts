@@ -1,6 +1,8 @@
 import { DataSource } from 'typeorm';
 import { DATA_SOURCE } from '@/shares';
 import { UserEntity } from '@/modules/user/entities';
+import { RestaurantEntity } from '@/modules/restaurant/entities';
+import {MenuItemEntity} from "@/modules/menu_item/entities";
 
 export const databaseProviders = [
   {
@@ -15,6 +17,8 @@ export const databaseProviders = [
         database: process.env.POSTGRES_DB,
         entities: [
           UserEntity,
+          RestaurantEntity,
+          MenuItemEntity
         ],
         synchronize: true,
       });

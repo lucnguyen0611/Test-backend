@@ -5,8 +5,10 @@ import {
   IsNumber,
   IsEmail,
   ValidateIf,
+  IsEnum
 } from 'class-validator';
 import { UserReqI } from '@/shares';
+import {UserRole} from "@/shares";
 
 //payload / body
 export class UserReq implements UserReqI {
@@ -25,16 +27,24 @@ export class UserReq implements UserReqI {
   email: string;
 
   @ApiProperty({
-    example: 'password',
+    example: '12345678',
   })
   @IsString()
   @IsNotEmpty()
   password: string;
 
   @ApiProperty({
-    example: 'teacher',
+    example: '012345678',
   })
   @IsString()
   @IsNotEmpty()
-  role: string;
+  phone: number;
+
+  @ApiProperty({
+    example: UserRole.BUYER,
+    enum: UserRole,
+  })
+  @IsEnum(UserRole)
+  @IsNotEmpty()
+  role: UserRole;
 }
