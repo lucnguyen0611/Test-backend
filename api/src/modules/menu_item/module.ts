@@ -5,9 +5,10 @@ import { DataSource } from 'typeorm';
 import {MenuItemServiceToken, DATA_SOURCE} from "@/shares";
 import { MenuItemEntity } from "@/modules/menu_item/entities";
 import {DatabaseModule} from "@/database/module";
+import {RestaurantModule} from "@/modules/restaurant/module";
 
 @Module({
-  imports: [DatabaseModule],
+  imports: [DatabaseModule, RestaurantModule],
   controllers: [MenuItemController],
   providers: [
     {

@@ -20,5 +20,9 @@ import {DatabaseModule} from "@/database/module";
       useClass: UserService
     }
   ],
+  exports: [
+    'UserEntityRepository',
+    UserServiceToken
+  ]
 })
 export class UserModule {}
